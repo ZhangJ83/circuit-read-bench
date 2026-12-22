@@ -28,7 +28,13 @@ Micro 先跨页汇总各项命中数、预测数和参考数，再计算 F1 和 
 | DeepSeek-V4.1-Flash | End-to-End VLM · DeepSeek Harness | 100 | 60.42 [47.19, 72.68] | 76.12 | 64.44 | 92.09 | 68.21 | 53.72 | 38.77 | 5.39 | 0.72 |
 | Tencent Hunyuan Hy4 Flash | End-to-End VLM · WorkBuddy AI | 100 | 36.69 [18.63, 50.85] | 59.18 | 34.81 | 58.80 | 43.48 | 24.77 | 13.66 | 6.41 | 2.86 |
 
-两个通用模型均使用统一提示词，每张图在独立、无状态的子任务中预测一次，无重试或事后修复。DeepSeek Harness 使用 `deepseek-flash`（4.1），推理强度为 `high`。WorkBuddy AI 使用 `hy4flash-free`，未报告推理强度。两端均未提供 Harness 版本、采样温度、输出上限或 Token 用量。
+两个通用模型均使用统一提示词，每张图在独立、无状态的子任务中预测一次，无重试或事后修复。DeepSeek Harness 使用 `deepseek-flash`（4.1），推理强度为 `high`。WorkBuddy AI 使用 `hy4flash-free`，未报告推理强度。两端均未提供 Harness 版本、采样温度或输出上限。WorkBuddy AI 未报告 Token 用量。
+
+**DeepSeek-V4.1-Flash 本轮用量**来自 DeepSeek Harness 界面（`deepseek-account/deepseek-flash`）。以下为整轮汇总，逐页日志未提供 Token 明细。
+
+| 总计（Token） | 未缓存输入 | 缓存读取 | 缓存写入 | 输出 | 缓存命中率 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| **891,847** | 27,383 | 831,872 | 0 | 32,592 | 96.8% |
 
 Valid JSON 只统计语法解析成功率。DeepSeek 有 20/20 页通过结构校验，混元有 16/20 页通过。结构无效的页面按零命中计入 Micro，保留参考计数。CircuitRead 使用专用管线，JSON 生成率不适用。
 
