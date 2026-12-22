@@ -18,6 +18,22 @@ Overall = 100 * (0.10*Names + 0.15*Refs + 0.15*Values + 0.15*Pins + 0.35*(Networ
 
 Micro 先跨页汇总各项命中数、预测数和参考数，再计算 F1 和 Overall。Macro 先计算每页 Overall，再取算术平均。Networks 和 Pairs 分别衡量电气网络和端点对，CoordEp 和 CoordPairs 分别衡量坐标端点和坐标端点对。
 
+### 验证集排行榜
+
+三款模型均在 `dev20_color` 的同 20 张完整 PNG 上评测，按 Micro Overall 降序排列。分项为 Micro-F1（%），方括号为按页 Bootstrap 5,000 次的 95% 置信区间（seed = 42）。CircuitRead 在开发时使用过该验证集调优，榜单仅反映验证集表现。
+
+| Model | Harness | Valid JSON (%) | Overall (95% CI) | Refs | Values | Pins | Networks | Pairs | Names | Coord Ep | Coord Pairs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **CircuitRead v15.5** | Dedicated Pipeline · CircuitRead | N/A | **85.62 [77.63, 90.97]** | 94.84 | 87.23 | 93.43 | 70.91 | 87.73 | 74.94 | 93.15 | 87.59 |
+| DeepSeek-V4.1-Flash | End-to-End VLM · DeepSeek Harness | 100 | 60.42 [47.19, 72.68] | 76.12 | 64.44 | 92.09 | 68.21 | 53.72 | 38.77 | 5.39 | 0.72 |
+| Tencent Hunyuan Hy4 Flash | End-to-End VLM · WorkBuddy AI | 100 | 36.69 [18.63, 50.85] | 59.18 | 34.81 | 58.80 | 43.48 | 24.77 | 13.66 | 6.41 | 2.86 |
+
+两个通用模型均使用统一提示词，每张图在独立、无状态的子任务中预测一次，无重试或事后修复。DeepSeek Harness 使用 `deepseek-flash`（4.1），推理强度为 `high`。WorkBuddy AI 使用 `hy4flash-free`，未报告推理强度。两端均未提供 Harness 版本、采样温度、输出上限或 Token 用量。
+
+Valid JSON 只统计语法解析成功率。DeepSeek 有 20/20 页通过结构校验，混元有 16/20 页通过。结构无效的页面按零命中计入 Micro，保留参考计数。CircuitRead 使用专用管线，JSON 生成率不适用。
+
+### CircuitRead v15.5 冻结版成绩
+
 | 评测集 | 页数 | Micro Overall (95% CI) | Macro Overall (95% CI) |
 | --- | ---: | ---: | ---: |
 | `dev20_color` | 20 | **85.62 [77.63, 90.97]** | **76.76 [70.11, 83.51]** |
