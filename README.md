@@ -8,7 +8,33 @@
 
 ---
 
-## 最新评测基准 (Phase 1 / V10-Fixed)
+## CircuitRead-Bench v0.1 综合评分
+
+冻结版 **CircuitRead v15.5** 的 Overall 取值为 0–100。各项输入均为 0–1 的 F1，预测和参考同时为空时记为 1。
+
+```text
+Overall = 100 * (0.10*Names + 0.15*Refs + 0.15*Values + 0.15*Pins + 0.35*(Networks+Pairs)/2 + 0.10*(CoordEp+CoordPairs)/2)
+```
+
+Micro 先跨页汇总各项命中数、预测数和参考数，再计算 F1 和 Overall。Macro 先计算每页 Overall，再取算术平均。Networks 和 Pairs 分别衡量电气网络和端点对，CoordEp 和 CoordPairs 分别衡量坐标端点和坐标端点对。
+
+| 评测集 | 页数 | Micro Overall (95% CI) | Macro Overall (95% CI) |
+| --- | ---: | ---: | ---: |
+| `dev20_color` | 20 | **85.62 [77.63, 90.97]** | **76.76 [70.11, 83.51]** |
+| `dark_mode` | 20 | **85.62 [77.33, 90.97]** | **76.76 [70.22, 83.38]** |
+| `dev20_gray` | 20 | **81.97 [71.33, 89.87]** | **73.46 [66.93, 80.28]** |
+| `external2` / `external2_hue120` | 各 2 | **68.86** | **75.69** |
+| `test27_blind`（封存，仅汇总） | 27 | **50.29** | — |
+
+每个套件独立使用 NumPy `default_rng(42)`，按原始页序有放回抽样 5,000 次，每次抽取与原套件等量的页面。Micro 和 Macro 共享抽样索引，95% CI 取第 2.5 和 97.5 百分位。少于 5 页时不报告区间。封存测试仅报告汇总 Micro。
+
+安装 NumPy 后运行[评分脚本](scripts/compute_overall_ci.py)，可同时指定多个含 `pages.json` 的评测目录。每页的 `score.elec_counts` 提供名称、位号、值、引脚、网络及端点对计数，`score.coord_endpoints` 和 `score.coord_pairs` 提供坐标计数，每项包含 `hit`、`pred`、`ref`。封存目录只读取 `summary_blind_only.json` 的 `metrics`。
+
+```sh
+python scripts/compute_overall_ci.py results/dev20_color results/dev20_gray
+```
+
+## 早期评测基准 (Phase 1 / V10-Fixed)
 
 > 评测环境：使用 `eval_benchmark_v3.py` 在 easy50-pure 测试集（44 样本）上运行，采用 `LoRAModel` 封装器逐参数注入。
 
