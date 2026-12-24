@@ -1,0 +1,9 @@
+Extract all components, pins, coordinates and electrical networks from each schematic. Return exactly one JSON object per page (no Markdown or extra text):
+
+{"components":[{"ref":"R1","kind":"R","value":"10k","pins":[["1","VIN",512,1024],["2","#1",768,1024]]}],"networks":["VIN","#1"]}
+
+- kind: KiCad symbol type without library prefix (or "unknown" if unclear). Do not list power markers as components.
+- Each pin is [pin_number, net_id, x, y] with nonempty string IDs and integer coordinates normalized independently to 0–4096 (top-left origin (0,0), bottom-right (4096,4096)).
+- Preserve printed refs, values ("" if unreadable), pin numbers and net labels (case & units).
+- Follow wires, junctions and repeated net labels; crossings alone do not connect. Give each unnamed net or isolated pin a unique ID (e.g. "#1").
+- List each component, pin and used net ID exactly once (all pin net IDs must appear in networks).

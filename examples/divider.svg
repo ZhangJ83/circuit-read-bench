@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512" width="1024" height="512" role="img">
+  <title>Two 10k resistors in series with a labeled midpoint</title>
+  <rect width="1024" height="512" fill="#fff"/>
+  <g fill="none" stroke="#142f34" stroke-width="4">
+    <path d="M96 256H224 M416 256H608 M800 256H928 M512 256V156"/>
+    <rect x="224" y="228" width="192" height="56"/>
+    <rect x="608" y="228" width="192" height="56"/>
+    <circle cx="512" cy="256" r="6" fill="#142f34"/>
+  </g>
+  <g font-family="sans-serif" font-size="29" text-anchor="middle" fill="#142f34">
+    <text x="96" y="226">VIN</text><text x="512" y="135">VOUT</text><text x="928" y="226">GND</text>
+    <text x="320" y="204">R1</text><text x="704" y="204">R2</text>
+    <text x="320" y="266">10k</text><text x="704" y="266">10k</text>
+    <g font-size="20"><text x="224" y="312">1</text><text x="416" y="312">2</text><text x="608" y="312">1</text><text x="800" y="312">2</text></g>
+  </g>
+</svg>

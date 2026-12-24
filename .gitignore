@@ -1,0 +1,23 @@
+# Keep submissions and private data outside the public examples.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.zh-CN.md
+!/SCORING.md
+!/manifest.json
+!/requirements.txt
+!/docs/
+!/docs/*.md
+!/eval/
+!/eval/*.py
+!/examples/
+!/examples/divider.svg
+!/examples/references/
+!/examples/references/divider.json
+!/examples/predictions/
+!/examples/predictions/divider.json
+!/prompts/
+!/prompts/*.txt
+!/tests/
+!/tests/*.py
